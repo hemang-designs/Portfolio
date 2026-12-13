@@ -1,36 +1,70 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Portfolio
 
-## Getting Started
+The portfolio of **Hemang Wason**, a product, visual and motion designer
+(currently at Zepto, ex-Zomato, building Sidetake).
 
-First, run the development server:
+Every project sits as a tile on a 3D globe. Drag or scroll to turn it, then
+click a tile. The camera dives onto that tile and cuts into a vertical reel of
+all the work, each piece with its film and write-up.
+
+**Live:** https://portfolio-eight-rho-w5zhf56bz3.vercel.app
+
+## Stack
+
+- Next.js 16 (App Router, Turbopack), React 19, TypeScript
+- Tailwind CSS v4 (tokens live in `app/globals.css`; there is no `tailwind.config`)
+- three.js for the globe, loaded dynamically on the client
+- posthog-js for analytics (does nothing unless the env keys are set)
+
+## Run it
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run build && npm run start
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+To type-check: `npx tsc --noEmit`.
 
-## Learn More
+### Environment variables (optional)
 
-To learn more about Next.js, take a look at the following resources:
+Copy `.env.example` to `.env.local`. Analytics stays off until
+`NEXT_PUBLIC_POSTHOG_KEY` is set. See `docs/analytics.md` for setup and
+ready-made queries.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Routes
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Path | What it shows |
+| --- | --- |
+| `/` | The globe |
+| `/about` | Globe with the About panel open |
+| `/contact` | Globe with the Contact panel open |
+| `/projects/<id>` | Deep link straight into one project in the reel |
 
-## Deploy on Vercel
+`/ground` and `/play` are older routes; they redirect to `/`.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Where things live
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Path | Contents |
+| --- | --- |
+| `app/data/projects.ts` | All content: every project, the globe order (`SHOWCASE_IDS`), and media sizes |
+| `app/components/experience/` | The globe (`globeScene.ts`), the reel (`ProjectReel.tsx`), headers, panels, loader |
+| `app/components/experience/links.ts` | Email, LinkedIn, X, CV and ticker copy |
+| `public/projects/` | Films (`<id>.mp4`), hover loops (`thumbs/`), stills (`stills/`) |
+| `PROJECT_TEMPLATE.md` | How to brief and add a new project |
+| `CLAUDE.md` | Full handoff notes: decisions, rules, history, open issues |
+
+## Performance rules
+
+The site has to open fast on slow mobile connections:
+
+- Tiles use stills. A hover loop plays only on hover.
+- Films load lazily.
+- Optional video is skipped on Data Saver or connections of 3G and slower.
+- Everything under `/projects/*` is cached as `immutable`. When a file there
+  changes, bump the version query string so browsers fetch the new one.

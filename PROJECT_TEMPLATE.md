@@ -1,53 +1,65 @@
 # How to brief a project
 
-Fill out one block per project using the template at the bottom. Then drop a zip (or a Drive link) with assets named to match `id` — I'll wire it up.
+Fill out one brief per project using the block at the bottom. Then send a
+folder (zip or Drive link) named after the project's `id`, with the files
+listed below. Claude wires it up.
 
-There are 12 cards on the grid today (`app/data/projects.ts`). Swap or add as you like; the same template works for new ones.
+Every project becomes one **tile on the globe** and one **section in the
+reel**, the vertical scroll that opens when someone clicks a tile.
 
 ---
 
-## Files you give me per project
+## Files you send per project
 
-Put everything in a folder named after the project's `id` (e.g. `mango-bank/`). Inside:
+Put everything in a folder named after the `id` (for example `diwali-2026/`).
 
 **Required**
-- `thumbnail.jpg` (or `.mp4`) — what shows on the card in the grid.
-- `writeup.md` — the long-form text (3 paragraphs-ish).
+- `film.mp4`: the full piece. It plays in the reel when the project is open.
+- `writeup.md`: the story, 2–3 paragraphs.
 
-**Optional but preferred**
-- `masthead.mp4` (or `.jpg`) — the big banner at the top of the project modal.
-- `01.jpg`, `02.jpg`, … — any extra shots you want included in the body of the modal. I'll lay them out.
-
----
-
-## Specs (so your assets look sharp)
-
-| Slot | Format | Aspect | Recommended size | Notes |
-|---|---|---|---|---|
-| `thumbnail` | `.jpg` / `.png` / `.mp4` | ~3:2 wide | 1600×1080 min | Cropped via `object-cover` to a 3:2-ish tile. Pick an image whose focal point sits in the center. If video: keep it short (3–8 s loop), silent, under ~3 MB, H.264 mp4. |
-| `masthead` | `.mp4` / `.jpg` | 16:9 wide | 2400×1350 | Hero at the top of the modal. Video strongly preferred — short, looping, silent, under ~6 MB. |
-| in-body shots | `.jpg` / `.png` | anything | 2000 px on the long edge | I'll arrange side-by-side or full-bleed based on what you send. |
-
-**Color profile:** export sRGB. **Filenames:** lowercase, no spaces (use `-`).
+**Optional but recommended**
+- `loop.mp4`: a short clip that plays on the globe tile on hover. If you
+  skip it, Claude cuts one from the film.
+- `still.jpg`: the frame you want on the tile. If you skip it, Claude picks
+  a frame from the film. Tell us roughly where (for example "the moment the
+  logo lands").
+- `01.jpg`, `02.jpg`, …: key frames shown under the film in the reel.
 
 ---
 
-## What each field in the template controls
+## Specs
+
+| File | Format | Size / length | Notes |
+|---|---|---|---|
+| `film.mp4` | H.264 mp4, silent | under ~6 MB, ~1280 px on the long edge | Any aspect ratio works. The reel frames it at its own shape. |
+| `loop.mp4` | H.264 mp4, silent | 3–8 s, under ~3 MB | Must loop cleanly. Same framing as the film. |
+| `still.jpg` | JPG | 960 px on the long edge | Must be an exact frame of the film, same aspect. The reel starts the film from this frame, so the cut from tile to film is seamless. |
+| key frames | JPG / PNG | 2000 px on the long edge | Optional. |
+
+Export everything in **sRGB**. Use lowercase filenames with hyphens instead
+of spaces.
+
+These limits exist because the site has to open fast on slow mobile
+connections. A larger file will be compressed before it ships.
+
+---
+
+## What each field controls
 
 | Field | Where it shows |
 |---|---|
-| `id` | Internal key + filename prefix. lowercase, hyphens, unique. |
-| `title` | Big heading on card + modal. 1–3 words is best. |
-| `tagline` | Small line under the title on the card. One sentence, under 60 chars. |
-| `kind` | `"ground"` = product work (shows under `/ground`). `"play"` = visual work (shows under `/play`). Also sets the accent dot color. |
-| `year` | Shown in the "GROUND · 2025" chip on the card. |
-| `tags` | The pill row at the bottom of the card. 2–4 is the sweet spot. |
-| `blurb` | The 1–2 sentence teaser on the card, under the title. The hook — what shipped, what changed, the number you're proud of. |
-| `role` | "Lead designer", "Principal (contract)", etc. Appears in the modal sidebar. |
-| `team` | "2 designers · 5 engineers" style. Optional — leave blank if solo. |
-| `client` | Studio / company name. Optional. |
-| `link` | External case study or live product link. Optional. Format: `{ label: "Visit X", href: "https://…" }`. |
-| `writeup` | The long-form story in the modal. Array of paragraphs — write 3 paragraphs: (1) what the product is + the problem, (2) your process + the specific decisions you made, (3) what shipped + the outcome/numbers. Each paragraph 60–90 words. |
+| `id` | URL (`/projects/<id>`) and filename prefix. Lowercase with hyphens, and unique. |
+| `title` | Project heading in the reel, the hover bubble on the globe, and the browser tab. 1–3 words is best. |
+| `tagline` | Short line under the title in the reel. One sentence, under 60 characters. |
+| `kind` | `play` = visual / motion work. `ground` = product work. Product work sits at the ends of the globe's rows. |
+| `year` | Shown next to the title in the reel. |
+| `tags` | 2–4 keywords. Kept with the project for reference; the current design doesn't display them. |
+| `blurb` | The 1–2 sentence hook in the reel. It's also the description when the project link is shared. Lead with what shipped or the number you're proud of. |
+| `role` | Your role, e.g. "Visual + motion designer". |
+| `team` | Optional, e.g. "with Nishant". |
+| `client` | Company name. For your own product, leave it blank and it defaults to the project title. |
+| `link` | Optional live link, e.g. `Visit Sidetake → https://sidetake.com`. |
+| `writeup` | The story in the reel. Write 2–3 paragraphs, each 60–120 words: (1) the brief or problem, (2) the idea and the decisions you made, (3) what shipped and how it did. |
 
 ---
 
@@ -57,91 +69,64 @@ Put everything in a folder named after the project's `id` (e.g. `mango-bank/`). 
 ─────────────────────────────────
 PROJECT BRIEF
 
-id:        (lowercase-with-hyphens, e.g. mango-bank)
+id:        (lowercase-with-hyphens, e.g. diwali-2026)
 title:     (1–3 words)
-tagline:   (one sentence, <60 chars — the subtitle on the card)
-kind:      (ground | play)
-year:      (e.g. 2025)
-tags:      (comma-separated, 2–4 items, e.g. Fintech, Mobile, Onboarding)
+tagline:   (one sentence, <60 chars)
+kind:      (play | ground)
+year:      (e.g. 2026)
+tags:      (2–4, comma-separated, e.g. Motion, Banner, Lottie)
 
-blurb:     (1–2 sentence teaser, shown on the card itself —
-            lead with what shipped or the outcome)
+blurb:     (1–2 sentences: lead with what shipped or the outcome)
 
-role:      (your role, e.g. Lead product designer)
-team:      (optional, e.g. 2 designers · 5 engineers · 1 PM)
-client:    (optional, e.g. Mango Financial)
-link:      (optional — label + URL, e.g. Visit Mango → https://mango.com)
+role:      (e.g. Visual + motion designer)
+team:      (optional, e.g. with Nishant)
+client:    (e.g. Zepto; leave blank for your own product)
+link:      (optional: label + URL)
 
 writeup:
-  ¶1  — what the product/brand is + the problem you walked into (60–90 words)
-  ¶2  — how you approached it, the specific decisions / insights (60–90 words)
-  ¶3  — what shipped + outcome (numbers, adoption, reaction) (60–90 words)
+  ¶1 — the brief / the problem
+  ¶2 — the idea and the decisions you made
+  ¶3 — what shipped and the outcome (numbers if you have them)
 
-assets (drop in a folder named <id>/):
-  thumbnail:  (filename, e.g. thumbnail.jpg)
-  masthead:   (filename, e.g. masthead.mp4)
-  extras:     (optional list — 01.jpg, 02.jpg, 03.mp4, …)
+files (in a folder named <id>/):
+  film:       film.mp4
+  loop:       (optional) loop.mp4
+  still:      (optional) still.jpg, or "use the frame where …"
+  key frames: (optional) 01.jpg, 02.jpg, …
 
-notes for me: (anything extra — "use this as the first in-body shot",
-              "don't use the video, just the still", etc.)
+globe position: (optional — "near the centre", "anywhere", or
+                 "replace <existing id>")
 ─────────────────────────────────
 ```
 
 ---
 
-## Worked example (what a filled brief looks like)
+## One thing to know: the globe has 17 slots
 
-```
-─────────────────────────────────
-PROJECT BRIEF
+The globe is laid out as four rows (4 · 4 · 5 · 4) and all 17 slots are
+full today. To add a project, either:
 
-id:        mango-bank
-title:     Mango Bank
-tagline:   A friendly neobank for freelancers
-kind:      ground
-year:      2024
-tags:      Fintech, Mobile, Onboarding
+- **swap** it in for an existing one (quickest; nothing else changes), or
+- **grow** the globe, which means re-balancing the rows and re-tuning the
+  camera, so allow time for a visual check.
 
-blurb:     From empty-state to first-invoice in under three minutes.
-           Card issuance flow reworked end-to-end.
-
-role:      Senior product designer
-team:      3 designers · 14 engineers · 1 PM
-client:    Mango Financial
-link:      (none — NDA)
-
-writeup:
-  ¶1 Mango is a neobank built for freelancers and small creative studios —
-     the people who find regular banks too formal and creator-first fintechs
-     too aesthetic to trust with payroll. My remit covered onboarding, card
-     issuance, and the first-invoice experience.
-
-  ¶2 The big research insight: freelancers don't want a dashboard, they
-     want a receipt. I redesigned the home screen around the week's
-     transactions, demoting the balance and cards to a swipe-up sheet.
-     Empty states were rewritten around "get to the first invoice," not
-     "get to the feature list."
-
-  ¶3 Shipped end-to-end in Q3 2024. KYC-to-first-transaction median dropped
-     from 14 minutes to 2:47. Support tickets in the first 7 days fell 61%.
-     The team is porting the pattern to their business-banking tier.
-
-assets (mango-bank/):
-  thumbnail: thumbnail.mp4   (5s screen-capture of the home screen)
-  masthead:  masthead.mp4    (looping onboarding flow, 8s)
-  extras:    01-home.jpg, 02-invoice-flow.jpg, 03-card-issuance.mp4
-
-notes for me: please place 02-invoice-flow.jpg between ¶2 and ¶3
-─────────────────────────────────
-```
+Say which you want in the brief under "globe position".
 
 ---
 
-## Delivery
+## For Claude: wiring it up
 
-- Drop the whole set in a zip or a shared Drive folder.
-- Keep folder names matching `id` values — that's how I wire assets to cards.
-- If you don't have a masthead yet, skip it. The modal falls back cleanly to a stylized gradient.
-- If a thumbnail isn't ready, same — the card shows the gradient mesh it has today.
-
-That's it. Send me one project at a time or all 12 in a batch — either works.
+1. Compress the media to the specs above. Save the film to
+   `public/projects/<id>.mp4`, the loop to `public/projects/thumbs/<id>.mp4`
+   (with a `<id>-poster.jpg` beside it), and the still to
+   `public/projects/stills/<id>.jpg`.
+2. Add the entry to `projects[]` in `app/data/projects.ts`.
+3. Add the `id` to `SHOWCASE_IDS`. Its position there is its globe priority:
+   earlier ids sit nearer the centre.
+4. Add the film's size to `FILM_SIZES`, the still's size to `STILL_SIZES`,
+   and the cut point to `STILL_AT` (the fraction of the film's duration
+   where the still was taken). If a still changed, bump `STILL_VERSION`.
+5. If the globe grows beyond 17 slots, update `ROWS` in
+   `app/components/experience/globeScene.ts`.
+6. Run `npx tsc --noEmit` and `npm run build`. Then check the globe and the
+   reel in a browser at desktop width and at 375 px.

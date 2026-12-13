@@ -3,7 +3,7 @@
 # Hemang Wason — Portfolio (handoff notes for Claude)
 
 This file is the full context for any Claude picking up this project. Read it
-before touching code. Last updated: 2026-12-13.
+before touching code. Last updated: 2026-12-13 (moved to `hemang-designs/Portfolio`).
 
 ## 1. What this is
 
@@ -16,8 +16,11 @@ projects with their videos and write-ups.
 
 - Live (Vercel): https://portfolio-eight-rho-w5zhf56bz3.vercel.app
 - Vercel project name: `portfolio` (linked via `.vercel/`, not committed)
-- Original GitHub remote: `Hemangwason/Portfolio` (public). A private copy is
-  also pushed to a separate repo for handoff (see section 9).
+- **This repo: `hemang-designs/Portfolio`** — the current home of the code,
+  carrying the full commit history.
+- Earlier copies: `Hemangwason/Portfolio` (original) and
+  `Hemangwason/hemang-portfolio-private` (handoff snapshot). Both stop at
+  commit 1c3910c; new work goes here.
 
 ### Goals
 1. Show the work (mostly campaign/illustration/motion, plus product work) in a
@@ -94,8 +97,8 @@ public/
   projects/thumbs/            short hover loops for globe tiles
   projects/stills/<id>.jpg    one hand-picked 960px frame per project (tiles + posters)
   projects/sidetake-screens/, *-process.webp   extra material for product projects
-PROJECT_TEMPLATE.md           brief template Hemang fills to add a project (written for the
-                             older card-grid UI; field meanings still apply)
+PROJECT_TEMPLATE.md           brief template Hemang fills to add a project (globe + reel,
+                             media specs, 17-slot note, wiring steps for Claude)
 docs/analytics.md             PostHog setup + HogQL query cookbook
 ```
 
@@ -122,7 +125,7 @@ street-football, raksha-bandhan, zomato-plus-identity, onam, zepto-turns-5,
 then product: jexlin, sidetalk, sidetake, sid-voice-host.
 (Removed earlier: Boomerang, Crater.)
 
-## 4. History / evolution (63 commits, Apr 22 → Nov 12 2026)
+## 4. History / evolution (Apr 22 → Dec 2026)
 
 1. **v1 (Apr)** — "hemang's playground": card grid home, project modal with
    video masthead + long write-up, `/ground` (product) and `/play` (visual)
@@ -139,6 +142,8 @@ then product: jexlin, sidetalk, sidetake, sid-voice-host.
    sweep, true match cut from tile into the reel, idle auto-rotation, cursor
    light, even tile spacing, "Work" tab in the top bar. `/ground` and `/play`
    now just redirect to `/`.
+4. **Dec** — moved to `hemang-designs/Portfolio`: real README, project template
+   rewritten for the globe/reel pipeline, unused assets removed.
 
 ## 5. Decisions & standing rules (from Hemang — follow these)
 
@@ -176,9 +181,12 @@ then product: jexlin, sidetalk, sidetake, sid-voice-host.
 - Commits: conventional style (`feat:`, `fix:`, `perf:`, `chore:`), short
   plain-English subjects.
 
-## 6. Current state (as of last commit d284335)
+## 6. Current state
 
-- Working tree clean, type check passes, deployed on Vercel.
+- Type check and production build pass. Vercel still deploys from the
+  original repo; point the `portfolio` Vercel project at
+  `hemang-designs/Portfolio` (Settings → Git) to deploy from here.
+- Package renamed `hemang-playground` → `portfolio`.
 - Routes working: `/`, `/about`, `/contact`, `/projects/<id>` (deep links fly
   straight into that project), browser back/forward and Esc handled.
 - WebGL failure falls back to a flat grid of stills.
@@ -189,21 +197,16 @@ then product: jexlin, sidetalk, sidetake, sid-voice-host.
 
 - `INSTAGRAM_URL` in `links.ts` is empty — header shows X as fallback. Needs
   Hemang's Instagram URL.
-- `PROJECT_TEMPLATE.md` describes the old card-grid UI (12 cards, modal); the
-  fields still map, but the asset section should be updated to the current
-  still/loop/film pipeline (section 3).
-- `README.md` is still the create-next-app boilerplate.
-- Unused assets: `public/projects/h5-iterations/*` (exploration strip was
-  removed), plus default Next SVGs in `public/` (`file.svg`, `globe.svg`,
-  `next.svg`, `vercel.svg`, `window.svg`).
+- Root-level `public/projects/<id>-poster.jpg` files are only referenced by
+  `masthead.poster` in the data; the reel uses `stills/` instead. Probably
+  removable, but check first.
+- `tags`, `accent`, `emoji`, `screens`, `explorations` and `process` on
+  `Project` are not rendered by the current UI (left over from the card grid).
 - Globe is hard-capped at 17 slots; adding/removing projects needs `ROWS`
   re-balanced.
 - `app/data/projects.ts` is ~780 lines — could be split (content vs. media
   metadata) if it grows.
 - No automated tests (visual regression / e2e) yet.
-- Two stale local worktrees under `.claude/worktrees/` (branches
-  `claude/priceless-hodgkin-f5e903`, `claude/youthful-bouman-ee0352`) — both
-  have nothing that isn't already in `main`; safe to remove.
 - Loose raw recordings at repo root (`Comp 1_1.mp4`, `Demo walkthrough (1).mp4`)
   are gitignored on purpose.
 
@@ -214,7 +217,7 @@ then product: jexlin, sidetalk, sidetake, sid-voice-host.
    LCP < 2.5 s, CLS < 0.1, INP < 200 ms). Check loader → globe arrival timing.
 3. Add OG image / per-project social cards (project pages already set
    `openGraph.images` to the still; consider a branded home OG image).
-4. Clean up unused assets and boilerplate README; refresh PROJECT_TEMPLATE.md.
+4. Point Vercel at this repo.
 5. Decide on a custom domain (currently the default vercel.app URL).
 6. Optional: Playwright smoke test (home loads, tile click opens reel, deep
    link `/projects/zepto-club` works, Esc closes).
